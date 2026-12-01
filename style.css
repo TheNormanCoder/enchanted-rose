@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #030611; overflow: hidden; }
+.scene { position: relative; width: min(100vw, 150vh); width: min(100vw, 150dvh); aspect-ratio: 3 / 2; overflow: hidden; animation: reveal 3s ease both; }
+.art { display: block; width: 100%; height: 100%; }
+.magic-glow { position: absolute; left: 36%; top: 15%; width: 31%; height: 65%; background: radial-gradient(ellipse, #ff197b55, transparent 70%); mix-blend-mode: screen; animation: pulse 5s ease-in-out infinite; pointer-events: none; }
+#sparkles, #petals { position: absolute; inset: 0; pointer-events: none; }
+.sparkle { position: absolute; width: var(--size); aspect-ratio: 1; background: #ffe1fa; border-radius: 50%; box-shadow: 0 0 8px #ff69ca; animation: sparkle var(--duration) ease-in-out infinite; animation-delay: var(--delay); }
+.petal { position: absolute; left: 55%; top: 37%; width: 2.5%; aspect-ratio: 0.8; background: radial-gradient(ellipse at 30% 20%, #ff6599, #df0753 50%, #80052e); border-radius: 80% 10% 70% 40%; box-shadow: 0 0 8px #ff347755; animation: fall 12s linear forwards; }
+@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0%,100% { opacity: .2; } 50% { opacity: .85; } }
+@keyframes sparkle { 0%,100% { opacity: 0; transform: translateY(8px) scale(.3); } 50% { opacity: 1; transform: translateY(-12px) scale(1.2); } }
+@keyframes fall { 0% { top: 37%; left: 55%; opacity: 0; transform: rotate(0deg); } 10% { opacity: 1; } 35% { top: 50%; left: 59%; transform: rotate(80deg); } 65% { top: 66%; left: 53%; transform: rotate(160deg); } 90% { opacity: 1; } 100% { top: 81%; left: 57%; opacity: 0; transform: rotate(250deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .petal { display: none; } }
